@@ -20,6 +20,7 @@ Graduating December 2026 and looking for research and applied ML roles from Janu
 - **DeepMath 2026, Ohio State, Columbus. Poster.** *How Much of "Gradient Conflict" Is Due to the Tasks, and How Much to the Coordinates?* Tirth Joshi.
   [Project page](https://tirth5828.github.io/gradient-conflict-gauge/) · [Code](https://github.com/tirth5828/gradient-conflict-gauge)
 - **YU CSE 2025. Best Research.** *Do Phonetic Patterns Predict Grammatical Structure?* Tirth Joshi. Also presented at DuckAI 2025, Stevens Institute.
+- **Reviewer.** ICLR 2027 · ACM Web Conference 2027.
 
 ## Code
 
