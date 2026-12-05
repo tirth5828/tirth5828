@@ -1,0 +1,292 @@
+{
+  "name": "Tirth Joshi",
+  "username": "tirth5828",
+  "tagline": "I work on what machine learning models remember after you tell them to forget.",
+  "status": "MS in Artificial Intelligence, Yeshiva University (Katz School) · New York · open to research and applied ML roles from January 2027",
+  "roles": [
+    "researcher",
+    "builder",
+    "ham radio operator",
+    "archer"
+  ],
+  "links": {
+    "website": "https://tirth5828.github.io/",
+    "linkedin": "https://www.linkedin.com/in/tirth5828/",
+    "medium": "https://medium.com/@tirth5828",
+    "email": "tjoshi1@mail.yu.edu"
+  },
+  "papers": [
+    {
+      "venue": "ECCV 2026",
+      "title": "Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases",
+      "authors": "Tirth Joshi, Honggang Wang",
+      "where": "Main conference, Malmö",
+      "award": null,
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1007/978-3-032-37026-6_9"
+        },
+        {
+          "label": "Project page",
+          "url": "https://tirth5828.github.io/nfleak-eccv2026/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tirth5828/nfleak-eccv2026"
+        },
+        {
+          "label": "Video",
+          "url": "https://www.youtube.com/watch?v=klbhE3_WEsc"
+        }
+      ]
+    },
+    {
+      "venue": "ECCV 2026 U&ME",
+      "title": "Unlearning Is Not Deletion: Auditing Residual Information in Released Vision Artifacts",
+      "authors": "Tirth Joshi, Honggang Wang",
+      "where": "U&ME workshop, Malmö",
+      "award": null,
+      "links": [
+        {
+          "label": "OpenReview",
+          "url": "https://openreview.net/forum?id=NwdxtFrYCK"
+        },
+        {
+          "label": "Project page",
+          "url": "https://tirth5828.github.io/unlearning-is-not-deletion/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tirth5828/unlearning-is-not-deletion"
+        }
+      ]
+    },
+    {
+      "venue": "NSIA 2026",
+      "title": "Preserving Manifold Structure in Landmark Coresets: Morse-Seeded Sampling on kNN Graphs",
+      "authors": "Tirth Joshi",
+      "where": "NetSci 2026, Boston",
+      "award": "Best Poster",
+      "links": [
+        {
+          "label": "Page",
+          "url": "https://tirth5828.github.io/nsia-2026/"
+        },
+        {
+          "label": "YU News",
+          "url": "https://www.yu.edu/news/katz/katz-ai-masters-student-wins-best-poster-network-science-informs-ai-2026"
+        }
+      ]
+    },
+    {
+      "venue": "IEEE ICNC 2026",
+      "title": "Hierarchical Graph Representation for Multi-Chain Blockchain Routing",
+      "authors": "Tirth Joshi, Honggang Wang",
+      "where": "Maui, February 2026",
+      "award": null,
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1109/ICNC68183.2026.11416872"
+        },
+        {
+          "label": "Page",
+          "url": "https://tirth5828.github.io/icnc-2026/"
+        },
+        {
+          "label": "YU News",
+          "url": "https://www.yu.edu/news/katz/ieee-conference-ai-student-rethinks-how-money-moves-across-blockchains"
+        }
+      ]
+    },
+    {
+      "venue": "DeepMath 2026",
+      "title": "How Much of \"Gradient Conflict\" Is Due to the Tasks, and How Much to the Coordinates?",
+      "authors": "Tirth Joshi",
+      "where": "Poster, Ohio State University, Columbus",
+      "award": null,
+      "links": [
+        {
+          "label": "Project page",
+          "url": "https://tirth5828.github.io/gradient-conflict-gauge/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tirth5828/gradient-conflict-gauge"
+        }
+      ]
+    },
+    {
+      "venue": "YU CSE 2026",
+      "title": "The Price of Curvature",
+      "authors": "Tirth Joshi",
+      "where": "MS capstone on shot-budgeted quantum natural gradient · CSE Project Presentation Day, Yeshiva University, 2 December 2026",
+      "award": "Best Project",
+      "links": []
+    },
+    {
+      "venue": "YU CSE 2025",
+      "title": "Do Phonetic Patterns Predict Grammatical Structure?",
+      "authors": "Tirth Joshi",
+      "where": "also presented at DuckAI 2025, Stevens Institute",
+      "award": "Best Research",
+      "links": []
+    }
+  ],
+  "extras": [
+    "Selected, ELLIS Summer School 2026, TU Munich",
+    "Reinforcement Learning Summer School 2025",
+    "Reviewer: ICLR 2027 · ACM Web Conference 2027",
+    "Writing: a four-part series on quantum machine learning for engineers, on Medium"
+  ],
+  "wip": [
+    {
+      "area": "Topology",
+      "title": "Conley–Morse certificates for the attractors of high-dimensional gradient flows",
+      "note": "With Prof. Marian Gidea. Treating training as a dynamical system and asking which structures a gradient flow can be proven to settle into. Experiments complete; paper in writing."
+    },
+    {
+      "area": "IoT robotics",
+      "title": "Hierarchical AND/OR graphs for dependency-aware planning in multi-tier IoT robotics",
+      "note": "With Prof. Honggang Wang. Extended journal version in preparation."
+    },
+    {
+      "area": "LLM security",
+      "title": "Graph-based vulnerability detectors on EVM bytecode",
+      "note": "With Prof. Shucheng Yu. A measurement study of what cross-dataset scores do and do not say about detection capability."
+    }
+  ],
+  "projects": [
+    {
+      "repo": "nfleak-eccv2026",
+      "url": "https://github.com/tirth5828/nfleak-eccv2026",
+      "destination": "ECCV 2026",
+      "status": "LANDED",
+      "description": "Code for the ECCV 2026 paper on re-identification pressure that builds up across vision releases, after every face is removed."
+    },
+    {
+      "repo": "unlearning-is-not-deletion",
+      "url": "https://github.com/tirth5828/unlearning-is-not-deletion",
+      "destination": "ECCV U&ME",
+      "status": "LANDED",
+      "description": "Audit of what stays recoverable from embedding banks, prototypes and retrieval indices after a model is unlearned."
+    },
+    {
+      "repo": "morse-seeded-coresets",
+      "url": "https://github.com/tirth5828/morse-seeded-coresets",
+      "destination": "NSIA 2026",
+      "status": "LANDED",
+      "description": "Code for the NSIA 2026 Best Poster, Preserving Manifold Structure in Landmark Coresets: Morse-Seeded Sampling on kNN Graphs."
+    },
+    {
+      "repo": "gradient-conflict-gauge",
+      "url": "https://github.com/tirth5828/gradient-conflict-gauge",
+      "destination": "DeepMath 2026",
+      "status": "LANDED",
+      "description": "Code and results for the DeepMath 2026 poster: rescaling the layers of a ReLU network leaves training unchanged, yet it can flip the sign of the gradient conflict between tasks."
+    },
+    {
+      "repo": "predict-then-commit",
+      "url": "https://github.com/tirth5828/predict-then-commit",
+      "destination": "OPEN SOURCE",
+      "status": "ON TIME",
+      "description": "Research code for streaming machine translation that decides when a translated prefix is stable enough to show."
+    },
+    {
+      "repo": "case-closed",
+      "url": "https://github.com/tirth5828/case-closed",
+      "destination": "NYPL AI Hackathon",
+      "status": "LANDED",
+      "description": "What happens after New Yorkers file a 311 complaint. Built at the NYPL Built for NYC: AI Hackathon, August 2026."
+    },
+    {
+      "repo": "Onboardify",
+      "url": "https://github.com/tirth5828/Onboardify",
+      "destination": "ETHGlobal New York",
+      "status": "LANDED",
+      "description": "A monitored testnet desk that takes people from financial intuition to operating onchain on their own. Built at ETHGlobal New York."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Research Assistant",
+      "org": "Yeshiva University, Katz School",
+      "years": "2025 –",
+      "line": "Four concurrent research streams under Profs. Shucheng Yu, Honggang Wang, Aaron Ross and Marian Gidea: LLM security and smart-contract vulnerability detection, multi-agent RL for heterogeneous IoT, compositional privacy theory, and topology-based optimisation."
+    },
+    {
+      "role": "AI Engineer Intern",
+      "org": "A&A Coatings",
+      "years": "2026 –",
+      "line": "Built a production sales and operations platform from zero. AI reads every inbound RFQ, classifies it, extracts the engineering requirements, pulls live ERP history and drafts a stage-aware reply before a rep opens the thread."
+    },
+    {
+      "role": "AI Engineer Intern",
+      "org": "uBuyFirst",
+      "years": "2026 –",
+      "line": "Built the AI harness, for developers and for customers: agents that work across many systems under the team's rules, which made onboarding much faster."
+    }
+  ],
+  "numbers": [
+    {
+      "label": "commits on the A&A platform",
+      "value": "3,000+"
+    },
+    {
+      "label": "lines of code",
+      "value": "180k"
+    },
+    {
+      "label": "tests",
+      "value": "8,300+"
+    },
+    {
+      "label": "production deploys",
+      "value": "190+"
+    }
+  ],
+  "callsign": "KE2IBP",
+  "book": {
+    "title": "The Psychopathology of Everyday Life",
+    "author": "Sigmund Freud"
+  },
+  "hobbies": [
+    {
+      "key": "radio",
+      "title": "Ham radio",
+      "text": "General class, licensed 2026."
+    },
+    {
+      "key": "archery",
+      "title": "Archery",
+      "text": "Off the clock, on the range."
+    },
+    {
+      "key": "spanish",
+      "title": "Spanish",
+      "text": "Preparing for A2."
+    },
+    {
+      "key": "books",
+      "title": "Books",
+      "text": "Currently reading: The Psychopathology of Everyday Life, Sigmund Freud."
+    },
+    {
+      "key": "chess",
+      "title": "Chess",
+      "text": "Led my school and college (IIIT Vadodara) chess teams."
+    },
+    {
+      "key": "basketball",
+      "title": "Basketball",
+      "text": "Led my school and college (IIIT Vadodara) basketball teams."
+    },
+    {
+      "key": "onetoworld",
+      "title": "One To World",
+      "text": "Global Guide: workshops on India for New York City school students. Ambassador since fall 2026, mentoring new guides."
+    }
+  ],
+  "contact_line": "Ask me about math, poetry, or where to find good food in New York."
+}
