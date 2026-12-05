@@ -7,14 +7,14 @@ W, H = 840, 290
 SLOT = 3.0  # seconds each role stays on screen in the loop
 
 
-def _roles_loop(roles: list[str], x: float, y: float, size: float, theme: Theme) -> tuple[str, str]:
+def _roles_loop(roles: list[str], x: float, y: float, size: float, theme: Theme, start: float) -> tuple[str, str]:
     cycle = SLOT * len(roles)
     active = 100 / len(roles)
     parts, css = [], []
     for k, role in enumerate(roles):
         width = len(role) * size * CHAR_W + 4
         n = max(len(role), 1)
-        delay = 0 if k == 0 else SLOT * k - cycle
+        delay = start + SLOT * k
         parts.append(
             f'<g class="role r{k}" opacity="0">'
             f'<text x="{x}" y="{y}" class="mono" font-size="{size}" fill="{theme.accent2}">{esc(role)}</text>'
@@ -57,7 +57,7 @@ def render(profile: dict, stats: dict, theme: Theme) -> str:
         s, c = typed_line(uid, x, y, text, size, cls, fill, t.panel, delay, dur)
         body.append(s)
         css.append(c)
-    roles_svg, roles_css = _roles_loop(profile["roles"], 160, 204, 15, t)
+    roles_svg, roles_css = _roles_loop(profile["roles"], 160, 204, 15, t, 5.4)
     body.append(f'<g class="rolesin">{roles_svg}</g>')
     css.append(roles_css + ".rolesin{animation:rolesin .3s linear 5.4s both}@keyframes rolesin{from{opacity:0}to{opacity:1}}")
     for uid, y, text in (("f", 240, head), ("g", 260, tail)):

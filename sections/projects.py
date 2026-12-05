@@ -12,11 +12,17 @@ def _cells(x: float, y: float, n: int, fill: str) -> str:
                    f'height="{SIZE + 8}" rx="1.5" fill="{fill}"/>' for i in range(n))
 
 
+def palette(theme: Theme) -> dict:
+    """The board stays dark in both themes, so it carries its own colours."""
+    dark = theme.name == "dark"
+    return {"board": "#0b0e13" if dark else "#1f2328", "cell": "#1c222b" if dark else "#2d333b",
+            "text": "#f0e6c8", "landed": "#3fb950", "ontime": "#d29922"}
+
+
 def render(profile: dict, stats: dict, theme: Theme) -> str:
     t = theme
-    board = "#0b0e13" if t.name == "dark" else "#1f2328"
-    cell = "#1c222b" if t.name == "dark" else "#2d333b"
-    text = "#f0e6c8"
+    pal = palette(t)
+    board, cell, text = pal["board"], pal["cell"], pal["text"]
     rows = profile["projects"]
     h = 104 + 38 * len(rows) + 24
     body = [f'<rect x="10" y="10" width="{W - 20}" height="{h - 20}" rx="12" fill="{board}"/>',
@@ -29,7 +35,7 @@ def render(profile: dict, stats: dict, theme: Theme) -> str:
            "@keyframes flip{0%{transform:scaleY(.05)}35%{transform:scaleY(1)}55%{transform:scaleY(.2)}100%{transform:scaleY(1)}}"]
     for r, pr in enumerate(rows):
         y = 120 + 38 * r
-        status_fill = t.ok if pr["status"] == "LANDED" else t.warn
+        status_fill = pal["landed"] if pr["status"] == "LANDED" else pal["ontime"]
         values = [truncate(pr["repo"].upper(), 28), truncate(pr["destination"].upper(), 18), pr["status"]]
         for c, ((_, n, x), value) in enumerate(zip(COLS, values)):
             body.append(_cells(x, y, n, cell))

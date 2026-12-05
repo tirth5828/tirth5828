@@ -36,6 +36,16 @@ def truncate(s: str, n: int) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def truncate_words(s: str, n: int) -> str:
+    """Like truncate, but cuts at the last word boundary that fits."""
+    if len(s) <= n:
+        return s
+    cut = s[: n - 1]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip() + "…"
+
+
 def _luminance(hex_color: str) -> float:
     h = hex_color.lstrip("#")
     chans = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]

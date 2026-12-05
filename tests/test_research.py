@@ -5,6 +5,9 @@ import xml.etree.ElementTree as ET
 from sections import research
 from sections.research import dissolve_order
 from svgkit import THEMES, esc
+import copy
+import html
+
 from tests.helpers import P, STATS
 
 
@@ -48,3 +51,28 @@ class ResearchClipTest(unittest.TestCase):
         svg = research.render(P, STATS, THEMES["dark"])
         self.assertIn('<clipPath id="panel">', svg)
         self.assertRegex(svg, r'<g clip-path="url\(#panel\)"><rect class="cmd"')
+
+
+class ResearchLayoutTest(unittest.TestCase):
+    def test_audit_items_fit_their_column_and_cut_at_words(self):
+        p = copy.deepcopy(P)
+        long = "Writing: a four-part series on quantum machine learning for engineers, on Medium"
+        p["extras"] = [long]
+        svg = research.render(p, STATS, THEMES["dark"])
+        items = re.findall(r'<text class="a\d+ mono" x="(\d+)"[^>]*><tspan[^>]*>✓ </tspan>(.*?)</text>', svg)
+        self.assertTrue(items)
+        for x, text in items:
+            text = html.unescape(text)
+            self.assertLessEqual(int(x) + (len(text) + 2) * 13 * 0.6, 820, text)
+        cut = html.unescape(items[-1][1])
+        self.assertTrue(cut.endswith("…"))
+        prefix = cut[:-1].rstrip()
+        self.assertTrue(long.startswith(prefix) and long[len(prefix)] == " ", cut)
+
+    def test_height_grows_with_more_papers(self):
+        p = copy.deepcopy(P)
+        p["papers"] = p["papers"] + p["papers"][:2]
+        svg = research.render(p, STATS, THEMES["dark"])
+        height = int(re.search(r'height="(\d+)"', svg).group(1))
+        pz_y = float(re.search(r'<text class="pz sans" x="\d+" y="([\d.]+)"', svg).group(1))
+        self.assertLessEqual(pz_y + 20, height - 10)

@@ -1,4 +1,4 @@
-"""Regenerate the profile: python generate.py [--offline] [--out DIR]."""
+"""Regenerate the profile: python generate.py [--offline] [--out DIR] [--cache FILE]."""
 
 import argparse
 import json
@@ -19,12 +19,17 @@ RENDER = {"hero": hero.render, "research": research.render, "projects": projects
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--offline", action="store_true", help="use cache.json, no network")
-    ap.add_argument("--out", default=ROOT, help="where to write README.md, assets/ and cache.json")
+    ap.add_argument("--out", default=ROOT, help="where to write README.md and assets/")
+    ap.add_argument("--cache", default=os.path.join(ROOT, "cache.json"), help="GitHub stats cache (read and refreshed)")
     args = ap.parse_args(argv)
 
     with open(os.path.join(ROOT, "profile.json"), encoding="utf-8") as f:
         profile = json.load(f)
-    stats, _ = load_stats(profile["username"], os.path.join(args.out, "cache.json"), offline=args.offline)
+    try:
+        stats, _ = load_stats(profile["username"], args.cache, offline=args.offline)
+    except FileNotFoundError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 2
 
     assets = os.path.join(args.out, "assets")
     os.makedirs(assets, exist_ok=True)

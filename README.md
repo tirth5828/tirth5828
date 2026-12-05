@@ -17,19 +17,21 @@
   <img src="assets/research-light.svg" alt="A profile card dissolves as a bar fills to 97% forgotten; a residual audit lists the papers and awards that survived." width="100%">
 </picture>
 
-- **ECCV 2026.** *Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases* Tirth Joshi, Honggang Wang. Main conference, Malmö.<br>[Paper](https://doi.org/10.1007/978-3-032-37026-6_9) · [Project page](https://tirth5828.github.io/nfleak-eccv2026/) · [Code](https://github.com/tirth5828/nfleak-eccv2026) · [Video](https://www.youtube.com/watch?v=klbhE3_WEsc)
-- **ECCV 2026 U&ME.** *Unlearning Is Not Deletion: Auditing Residual Information in Released Vision Artifacts* Tirth Joshi, Honggang Wang. U&ME workshop, Malmö.<br>[OpenReview](https://openreview.net/forum?id=NwdxtFrYCK) · [Project page](https://tirth5828.github.io/unlearning-is-not-deletion/) · [Code](https://github.com/tirth5828/unlearning-is-not-deletion)
-- **NSIA 2026.** **Best Poster.** *Preserving Manifold Structure in Landmark Coresets: Morse-Seeded Sampling on kNN Graphs* Tirth Joshi. NetSci 2026, Boston.<br>[Page](https://tirth5828.github.io/nsia-2026/) · [YU News](https://www.yu.edu/news/katz/katz-ai-masters-student-wins-best-poster-network-science-informs-ai-2026)
-- **IEEE ICNC 2026.** *Hierarchical Graph Representation for Multi-Chain Blockchain Routing* Tirth Joshi, Honggang Wang. Maui, February 2026.<br>[Paper](https://doi.org/10.1109/ICNC68183.2026.11416872) · [Page](https://tirth5828.github.io/icnc-2026/) · [YU News](https://www.yu.edu/news/katz/ieee-conference-ai-student-rethinks-how-money-moves-across-blockchains)
+- **ECCV 2026.** *Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases.* Tirth Joshi, Honggang Wang. Main conference, Malmö.<br>[Paper](https://doi.org/10.1007/978-3-032-37026-6_9) · [Project page](https://tirth5828.github.io/nfleak-eccv2026/) · [Code](https://github.com/tirth5828/nfleak-eccv2026) · [Video](https://www.youtube.com/watch?v=klbhE3_WEsc)
+- **ECCV 2026 U&ME.** *Unlearning Is Not Deletion: Auditing Residual Information in Released Vision Artifacts.* Tirth Joshi, Honggang Wang. U&ME workshop, Malmö.<br>[OpenReview](https://openreview.net/forum?id=NwdxtFrYCK) · [Project page](https://tirth5828.github.io/unlearning-is-not-deletion/) · [Code](https://github.com/tirth5828/unlearning-is-not-deletion)
+- **NSIA 2026.** **Best Poster.** *Preserving Manifold Structure in Landmark Coresets: Morse-Seeded Sampling on kNN Graphs.* Tirth Joshi. NetSci 2026, Boston.<br>[Page](https://tirth5828.github.io/nsia-2026/) · [YU News](https://www.yu.edu/news/katz/katz-ai-masters-student-wins-best-poster-network-science-informs-ai-2026)
+- **IEEE ICNC 2026.** *Hierarchical Graph Representation for Multi-Chain Blockchain Routing.* Tirth Joshi, Honggang Wang. Maui, February 2026.<br>[Paper](https://doi.org/10.1109/ICNC68183.2026.11416872) · [Page](https://tirth5828.github.io/icnc-2026/) · [YU News](https://www.yu.edu/news/katz/ieee-conference-ai-student-rethinks-how-money-moves-across-blockchains)
 - **DeepMath 2026.** *How Much of "Gradient Conflict" Is Due to the Tasks, and How Much to the Coordinates?* Tirth Joshi. Poster, Ohio State University, Columbus.<br>[Project page](https://tirth5828.github.io/gradient-conflict-gauge/) · [Code](https://github.com/tirth5828/gradient-conflict-gauge)
-- **YU CSE 2026.** **Best Project.** *The Price of Curvature* Tirth Joshi. MS capstone on shot-budgeted quantum natural gradient · CSE Project Presentation Day, Yeshiva University, 2 December 2026.
-- **YU CSE 2025.** **Best Research.** *Do Phonetic Patterns Predict Grammatical Structure?* Tirth Joshi. also presented at DuckAI 2025, Stevens Institute.
+- **YU CSE 2026.** **Best Project.** *The Price of Curvature.* Tirth Joshi. MS capstone on shot-budgeted quantum natural gradient · CSE Project Presentation Day, Yeshiva University, 2 December 2026.
+- **YU CSE 2025.** **Best Research.** *Do Phonetic Patterns Predict Grammatical Structure?* Tirth Joshi. Also presented at DuckAI 2025, Stevens Institute.
 
 **Work in progress**
 
 - **Topology.** *Conley–Morse certificates for the attractors of high-dimensional gradient flows.* With Prof. Marian Gidea. Treating training as a dynamical system and asking which structures a gradient flow can be proven to settle into. Experiments complete; paper in writing.
 - **IoT robotics.** *Hierarchical AND/OR graphs for dependency-aware planning in multi-tier IoT robotics.* With Prof. Honggang Wang. Extended journal version in preparation.
 - **LLM security.** *Graph-based vulnerability detectors on EVM bytecode.* With Prof. Shucheng Yu. A measurement study of what cross-dataset scores do and do not say about detection capability.
+
+**Selections, reviewing and writing**
 
 - Selected, ELLIS Summer School 2026, TU Munich
 - Reinforcement Learning Summer School 2025

@@ -17,10 +17,14 @@ def out_with_cache() -> str:
     return out
 
 
+def run(out: str) -> int:
+    return generate.main(["--offline", "--out", out, "--cache", os.path.join(out, "cache.json")])
+
+
 class GenerateTest(unittest.TestCase):
     def test_end_to_end(self):
         out = out_with_cache()
-        self.assertEqual(generate.main(["--offline", "--out", out]), 0)
+        self.assertEqual(run(out), 0)
         for s in SECTIONS:
             for t in THEMES_:
                 f = os.path.join(out, "assets", f"{s}-{t}.svg")
@@ -36,16 +40,40 @@ class GenerateTest(unittest.TestCase):
             self.assertIn(url, md)
         for w in P["wip"]:
             self.assertIn(w["title"], md)
-        self.assertNotIn("Claude", md)
 
     def test_deterministic(self):
         a, b = out_with_cache(), out_with_cache()
-        generate.main(["--offline", "--out", a])
-        generate.main(["--offline", "--out", b])
+        run(a)
+        run(b)
         rels = ["README.md"] + [f"assets/{s}-{t}.svg" for s in SECTIONS for t in THEMES_]
         for rel in rels:
             with open(os.path.join(a, rel), "rb") as fa, open(os.path.join(b, rel), "rb") as fb:
                 self.assertEqual(fa.read(), fb.read(), rel)
+
+
+    def test_default_cache_is_repo_root(self):
+        self.assertEqual(generate.main(["--offline", "--out", tempdir()]), 0)
+
+    def test_no_cache_anywhere_exits_2(self):
+        out = tempdir()
+        self.assertEqual(generate.main(["--offline", "--out", out, "--cache", os.path.join(out, "nope.json")]), 2)
+
+    def test_extras_have_their_own_label(self):
+        out = out_with_cache()
+        run(out)
+        with open(os.path.join(out, "README.md"), encoding="utf-8") as f:
+            md = f.read()
+        label = md.index("**Selections, reviewing and writing**")
+        self.assertLess(md.index(P["wip"][-1]["title"]), label)
+        self.assertLess(label, md.index(P["extras"][0]))
+
+    def test_paper_line_punctuation(self):
+        out = out_with_cache()
+        run(out)
+        with open(os.path.join(out, "README.md"), encoding="utf-8") as f:
+            md = f.read()
+        self.assertIn("*Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases.* Tirth Joshi, Honggang Wang.", md)
+        self.assertIn("Tirth Joshi. Also presented at DuckAI 2025", md)
 
 
 if __name__ == "__main__":

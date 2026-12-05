@@ -3,9 +3,11 @@
 import random
 
 from sections.common import CHAR_W, loop_anim
-from svgkit import Theme, esc, svg_document, truncate
+from svgkit import Theme, esc, svg_document, truncate_words
 
-W, H = 840, 530
+W = 840
+AUDIT_SIZE = 13
+COL_X = (34, 430)
 NOISE = "░▒▓"
 DISSOLVE_START, DISSOLVE_LEN = 2.0, 3.5
 PERIOD = 15.0
@@ -48,9 +50,18 @@ def _fade(cls: str, start: float, dur: float = 0.5) -> str:
     return loop_anim(cls, PERIOD, start, start + dur, "opacity:0", "opacity:1", RESET)
 
 
+def _col_cap(x: float, right_edge: float) -> int:
+    """Characters that fit between x and right_edge after the '✓ ' prefix."""
+    return int((right_edge - x) / (AUDIT_SIZE * CHAR_W)) - 2
+
+
 def render(profile: dict, stats: dict, theme: Theme) -> str:
     t = theme
     body, css = [], []
+    left, right = _audit_items(profile)
+    top = 248
+    py = top + 30 + 24 * max(len(left), len(right)) + 22
+    H = py + 62
     body.append(f'<rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="12" fill="{t.panel}" stroke="{t.muted}" stroke-opacity="0.35"/>')
 
     cmd = f"$ unlearn --target {profile['username']} --method everything"
@@ -84,19 +95,17 @@ def render(profile: dict, stats: dict, theme: Theme) -> str:
                            "transform:scaleX(0)", "transform:scaleX(1)", RESET, "ease-in-out"))
     css.append(_fade("pct", DISSOLVE_START + DISSOLVE_LEN + 0.1))
 
-    top = 248
     body.append(f'<text class="ah sans" x="34" y="{top}" font-size="17" font-weight="700" fill="{t.ok}">Residual audit: what survived unlearning</text>')
     css.append(_fade("ah", 6.0))
-    left, right = _audit_items(profile)
-    for col, items, x in ((0, left, 34), (1, right, 430)):
+    caps = (_col_cap(COL_X[0], COL_X[1] - 10), _col_cap(COL_X[1], W - 20))
+    for col, items, x in ((0, left, COL_X[0]), (1, right, COL_X[1])):
         for i, item in enumerate(items):
             cls = f"a{col}{i}"
             y = top + 30 + 24 * i
             body.append(f'<text class="{cls} mono" x="{x}" y="{y}" font-size="13" fill="{t.fg}">'
-                        f'<tspan fill="{t.ok}">✓ </tspan>{esc(truncate(item, 50))}</text>')
+                        f'<tspan fill="{t.ok}">✓ </tspan>{esc(truncate_words(item, caps[col]))}</text>')
             css.append(_fade(cls, 6.2 + 0.15 * (i + col * len(left)), 0.4))
 
-    py = top + 30 + 24 * max(len(left), len(right)) + 22
     body.append(f'<text class="pl mono" x="34" y="{py}" font-size="14" fill="{t.accent}">'
                 f'&gt; Re-identified from residuals: {esc(profile["name"])} · confidence 0.97</text>')
     body.append(f'<text class="pz sans" x="34" y="{py + 30}" font-size="18" font-style="italic" fill="{t.fg}">Unlearning is not deletion.</text>')

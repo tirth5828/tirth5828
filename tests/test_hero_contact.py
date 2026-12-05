@@ -1,3 +1,4 @@
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -26,3 +27,10 @@ class HeroContactTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeroPhaseTest(unittest.TestCase):
+    def test_roles_start_in_order_after_the_line_appears(self):
+        svg = hero.render(P, STATS, THEMES["dark"])
+        delays = [float(d) for d in re.findall(r"\.r\d\{animation:r\d [\d.]+s linear ([\d.]+)s infinite", svg)]
+        self.assertEqual(delays, [5.4, 8.4, 11.4, 14.4])

@@ -101,7 +101,8 @@ def _chess(cx, cy, t, profile):
                       for r in range(4) for c in range(4))
     king = f'<text x="{cx - 2 * s + 0.5 * s}" y="{cy - 2 * s + 0.82 * s}" text-anchor="middle" font-size="17" fill="#1f2328">♚</text>'
     rook = f'<text x="{cx - 2 * s + 3.5 * s}" y="{cy - 2 * s + 0.82 * s}" text-anchor="middle" font-size="17" fill="#ffffff" stroke="#1f2328" stroke-width="0.6">♖</text>'
-    svg = (squares + king + f'<g class="rook">{rook}</g>'
+    wking = f'<text x="{cx - 2 * s + 1.5 * s}" y="{cy - 2 * s + 2.82 * s}" text-anchor="middle" font-size="17" fill="#ffffff" stroke="#1f2328" stroke-width="0.6">♔</text>'
+    svg = (squares + king + wking + f'<g class="rook">{rook}</g>'
            f'<text class="mate mono" x="{cx + 2 * s + 6}" y="{cy - 2 * s + 15}" font-size="13" font-weight="700" fill="{t.accent2}">#</text>')
     css = (f".rook{{animation:rook .8s ease-in-out 1.2s both}}@keyframes rook{{from{{transform:translate(0px,{3 * s}px)}}}}"
            + fade_in("mate", 2.1, 0.3))

@@ -36,7 +36,9 @@ def _links_line(profile: dict) -> str:
 def _paper(p: dict) -> str:
     award = f" **{p['award']}.**" if p.get("award") else ""
     links = " · ".join(f"[{x['label']}]({x['url']})" for x in p["links"])
-    head = f"- **{p['venue']}.**{award} *{p['title']}* {p['authors']}. {p['where']}."
+    title = p["title"] if p["title"][-1] in ".?!" else p["title"] + "."
+    where = p["where"][:1].upper() + p["where"][1:]
+    head = f"- **{p['venue']}.**{award} *{title}* {p['authors']}. {where}."
     return head + (f"<br>{links}" if links else "")
 
 
@@ -45,7 +47,7 @@ def build_readme(profile: dict, stats: dict) -> str:
     out += [_paper(p) for p in profile["papers"]]
     out += ["", "**Work in progress**", ""]
     out += [f"- **{w['area']}.** *{w['title']}.* {w['note']}" for w in profile["wip"]]
-    out += [""] + [f"- {e}" for e in profile["extras"]]
+    out += ["", "**Selections, reviewing and writing**", ""] + [f"- {e}" for e in profile["extras"]]
     out += ["", "## Projects", "", picture("projects"), "", "| Repository | What it is |", "| --- | --- |"]
     out += [f"| [{p['repo']}]({p['url']}) | {p['description']} |" for p in profile["projects"]]
     out += ["", "## Experience", "", picture("receipt"), ""]

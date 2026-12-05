@@ -34,3 +34,9 @@ class HobbyTextVisibleTest(unittest.TestCase):
         for h in P["hobbies"]:
             for word in h["text"].split():
                 self.assertIn(esc(word), drawing, (h["key"], word))
+
+
+class ChessTest(unittest.TestCase):
+    def test_mate_has_white_king_covering_escapes(self):
+        svg = hobbies.render(P, STATS, THEMES["dark"])
+        self.assertIn("♔", svg)
