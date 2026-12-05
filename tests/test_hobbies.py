@@ -25,3 +25,12 @@ class HobbiesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HobbyTextVisibleTest(unittest.TestCase):
+    def test_every_hobby_line_fully_drawn(self):
+        svg = hobbies.render(P, STATS, THEMES["dark"])
+        drawing = svg.split("</desc>")[1]
+        for h in P["hobbies"]:
+            for word in h["text"].split():
+                self.assertIn(esc(word), drawing, (h["key"], word))

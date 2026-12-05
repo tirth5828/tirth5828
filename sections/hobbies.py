@@ -52,7 +52,7 @@ def _radio(cx, cy, t, profile):
     svg = (f'<circle cx="{cx}" cy="{cy - 14}" r="22" fill="{t.warn}" opacity="0.18"/>'
            f'<circle class="lamp" cx="{cx}" cy="{cy - 14}" r="14" fill="{t.warn}"/>'
            f'<text x="{cx}" y="{cy + 26}" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="{t.fg}">{esc(profile["callsign"])}</text>'
-           f'<text x="{cx}" y="{cy + 44}" text-anchor="middle" class="mono" font-size="10" fill="{t.muted}">{esc(code)}</text>')
+           f'<text x="{cx}" y="{cy + 44}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{t.muted}">{esc(code)}</text>')
     css = (f".lamp{{animation:lamp {total * UNIT:.2f}s step-end infinite}}"
            f"@keyframes lamp{{{''.join(frames)}100%{{opacity:.12}}}}")
     return svg, css
@@ -113,8 +113,8 @@ def _basketball(cx, cy, t, profile):
     svg = (f'<rect x="{hoop_x + 18}" y="{hoop_y - 30}" width="5" height="44" fill="{t.muted}"/>'
            f'<line x1="{hoop_x - 14}" y1="{hoop_y}" x2="{hoop_x + 18}" y2="{hoop_y}" stroke="#e5534b" stroke-width="3"/>'
            f'<path d="M{hoop_x - 12},{hoop_y} l5,16 h14 l5,-16" fill="none" stroke="{t.muted}" stroke-width="1"/>'
-           f'<g class="bx"><g class="by"><circle cx="{hoop_x + 2}" cy="{hoop_y - 9}" r="9" fill="#e0823d"/>'
-           f'<path d="M{hoop_x - 7},{hoop_y - 9} h18 M{hoop_x + 2},{hoop_y - 18} v18" stroke="#5a2c1f" stroke-width="1"/></g></g>'
+           f'<g class="bx"><g class="by"><circle cx="{hoop_x + 2}" cy="{hoop_y + 5}" r="9" fill="#e0823d"/>'
+           f'<path d="M{hoop_x - 7},{hoop_y + 5} h18 M{hoop_x + 2},{hoop_y - 4} v18" stroke="#5a2c1f" stroke-width="1"/></g></g>'
            f'<line x1="{cx - 70}" y1="{cy + 40}" x2="{cx + 70}" y2="{cy + 40}" stroke="{t.muted}" stroke-opacity="0.5"/>')
     css = (".bx{animation:bx 1.2s linear 1s both}@keyframes bx{from{transform:translate(-110px,0px)}}"
            ".by{animation:by 1.2s 1s both}@keyframes by{0%{transform:translate(0px,48px);animation-timing-function:ease-out}"
@@ -159,10 +159,10 @@ def render(profile: dict, stats: dict, theme: Theme) -> str:
     for i, (h, (x, y)) in enumerate(zip(tiles, _positions(len(tiles)))):
         cls = f"tile{i}"
         icon, icss = DRAW[h["key"]](x + TILE_W / 2, y + 68, t, profile)
-        text_lines = "".join(f'<text x="{x + 16}" y="{y + 168 + 15 * k}" class="sans" font-size="11.5" fill="{t.muted}">{esc(s)}</text>'
-                             for k, s in enumerate(_wrap(h["text"], 30)[:4]))
+        text_lines = "".join(f'<text x="{x + 16}" y="{y + 160 + 15 * k}" class="sans" font-size="11.5" fill="{t.muted}">{esc(s)}</text>'
+                             for k, s in enumerate(_wrap(h["text"], 31)[:5]))
         body.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{TILE_W}" height="{TILE_H}" rx="12" fill="{t.panel}" stroke="{t.muted}" stroke-opacity="0.3"/>'
-                    f'{icon}<text x="{x + 16}" y="{y + 148}" class="sans" font-size="15" font-weight="700" fill="{t.fg}">{esc(h["title"])}</text>{text_lines}</g>')
+                    f'{icon}<text x="{x + 16}" y="{y + 140}" class="sans" font-size="15" font-weight="700" fill="{t.fg}">{esc(h["title"])}</text>{text_lines}</g>')
         css.append(fade_in(cls, 0.1 * i, 0.4) + icss)
     rows = 2 if len(tiles) > 4 else 1
     h_total = 16 + rows * TILE_H + (rows - 1) * GAP + 16
