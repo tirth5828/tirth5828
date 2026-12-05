@@ -6,6 +6,7 @@ import os
 import sys
 
 from github_data import load_stats
+from links import link_items, render_pill
 from readme import SECTIONS, build_readme
 from sections import contact, hero, hobbies, projects, receipt, research
 from svgkit import THEMES
@@ -31,6 +32,10 @@ def main(argv: list[str] | None = None) -> int:
         for name, theme in THEMES.items():
             with open(os.path.join(assets, f"{section}-{name}.svg"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(RENDER[section](profile, stats, theme))
+    for key, label, _ in link_items(profile):
+        for name, theme in THEMES.items():
+            with open(os.path.join(assets, f"link-{key}-{name}.svg"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(render_pill(key, label, theme))
     with open(os.path.join(args.out, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(build_readme(profile, stats))
     print(f"wrote README.md and {len(SECTIONS) * len(THEMES)} SVGs to {args.out}")

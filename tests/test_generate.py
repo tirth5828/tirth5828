@@ -28,7 +28,8 @@ class GenerateTest(unittest.TestCase):
                 self.assertLess(os.path.getsize(f), 100_000)
         with open(os.path.join(out, "README.md"), encoding="utf-8") as f:
             md = f.read()
-        self.assertEqual(md.count("<picture>"), 6)
+        for s in SECTIONS:
+            self.assertEqual(md.count(f'srcset="assets/{s}-dark.svg"'), 1, s)
         urls = [P["links"]["website"], P["links"]["linkedin"], P["links"]["medium"]]
         urls += [l["url"] for p in P["papers"] for l in p["links"]] + [pr["url"] for pr in P["projects"]]
         for url in urls:

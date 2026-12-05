@@ -1,5 +1,7 @@
 """Builds README.md: one <picture> per section, then real Markdown links."""
 
+from links import link_items
+
 SECTIONS = ["hero", "research", "projects", "receipt", "hobbies", "contact"]
 
 ALT = {
@@ -22,9 +24,13 @@ def picture(section: str) -> str:
 
 
 def _links_line(profile: dict) -> str:
-    l = profile["links"]
-    return (f"[Website]({l['website']}) · [LinkedIn]({l['linkedin']}) · "
-            f"[Medium]({l['medium']}) · [{l['email']}](mailto:{l['email']})")
+    """A centred row of pill buttons, each a real link around a themed image."""
+    rows = []
+    for key, label, url in link_items(profile):
+        rows.append(f'<a href="{url}"><picture><source media="(prefers-color-scheme: dark)" '
+                    f'srcset="assets/link-{key}-dark.svg"><img src="assets/link-{key}-light.svg" '
+                    f'alt="{label}" height="36"></picture></a>')
+    return '<p align="center">\n' + "\n".join(rows) + "\n</p>"
 
 
 def _paper(p: dict) -> str:

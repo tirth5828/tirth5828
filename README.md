@@ -3,7 +3,12 @@
   <img src="assets/hero-light.svg" alt="A terminal types: whoami, Tirth Joshi, and what I work on." width="100%">
 </picture>
 
-[Website](https://tirth5828.github.io/) · [LinkedIn](https://www.linkedin.com/in/tirth5828/) · [Medium](https://medium.com/@tirth5828) · [tjoshi1@mail.yu.edu](mailto:tjoshi1@mail.yu.edu)
+<p align="center">
+<a href="https://tirth5828.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" alt="Website" height="36"></picture></a>
+<a href="https://www.linkedin.com/in/tirth5828/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" height="36"></picture></a>
+<a href="https://medium.com/@tirth5828"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-medium-dark.svg"><img src="assets/link-medium-light.svg" alt="Medium" height="36"></picture></a>
+<a href="mailto:tjoshi1@mail.yu.edu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" height="36"></picture></a>
+</p>
 
 ## Research
 
@@ -81,4 +86,9 @@
   <img src="assets/contact-light.svg" alt="A telegram: ask me about math, poetry, or where to find good food in New York." width="100%">
 </picture>
 
-[Website](https://tirth5828.github.io/) · [LinkedIn](https://www.linkedin.com/in/tirth5828/) · [Medium](https://medium.com/@tirth5828) · [tjoshi1@mail.yu.edu](mailto:tjoshi1@mail.yu.edu)
+<p align="center">
+<a href="https://tirth5828.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" alt="Website" height="36"></picture></a>
+<a href="https://www.linkedin.com/in/tirth5828/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" height="36"></picture></a>
+<a href="https://medium.com/@tirth5828"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-medium-dark.svg"><img src="assets/link-medium-light.svg" alt="Medium" height="36"></picture></a>
+<a href="mailto:tjoshi1@mail.yu.edu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" height="36"></picture></a>
+</p>

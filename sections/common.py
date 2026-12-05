@@ -31,6 +31,16 @@ def typed_line(uid: str, x: float, y: float, text: str, size: float, cls: str,
     return svg, css
 
 
+def loop_anim(cls: str, period: float, start: float, end: float, from_decl: str, to_decl: str,
+              reset: tuple[float, float], timing: str = "ease-out") -> str:
+    """A looping animation: hold `from` until start, move to `to` by end, hold, then
+    return to `from` during the reset window, every `period` seconds."""
+    pct = [100 * v / period for v in (start, end, reset[0], reset[1])]
+    return (f".{cls}{{animation:{cls} {period:g}s {timing} 0s infinite}}"
+            f"@keyframes {cls}{{0%,{pct[0]:.2f}%{{{from_decl}}}{pct[1]:.2f}%,{pct[2]:.2f}%{{{to_decl}}}"
+            f"{pct[3]:.2f}%,100%{{{from_decl}}}}}")
+
+
 def fade_in(cls: str, delay: float, dur: float = 0.6) -> str:
     return (f".{cls}{{animation:{cls} {dur:.2f}s ease-out {delay:.2f}s both}}"
             f"@keyframes {cls}{{from{{opacity:0}}to{{opacity:1}}}}")

@@ -1,3 +1,4 @@
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -29,3 +30,14 @@ class ResearchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResearchLoopTest(unittest.TestCase):
+    def test_every_animation_loops(self):
+        svg = research.render(P, STATS, THEMES["dark"])
+        decls = re.findall(r"animation:([^;}]+)", svg)
+        self.assertGreater(len(decls), 10)
+        for d in decls:
+            if d.strip() == "none!important":
+                continue
+            self.assertIn("infinite", d, d)
