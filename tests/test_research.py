@@ -41,3 +41,10 @@ class ResearchLoopTest(unittest.TestCase):
             if d.strip() == "none!important":
                 continue
             self.assertIn("infinite", d, d)
+
+
+class ResearchClipTest(unittest.TestCase):
+    def test_command_cover_is_clipped_to_panel(self):
+        svg = research.render(P, STATS, THEMES["dark"])
+        self.assertIn('<clipPath id="panel">', svg)
+        self.assertRegex(svg, r'<g clip-path="url\(#panel\)"><rect class="cmd"')

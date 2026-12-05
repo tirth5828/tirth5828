@@ -56,8 +56,9 @@ def render(profile: dict, stats: dict, theme: Theme) -> str:
     cmd = f"$ unlearn --target {profile['username']} --method everything"
     cmd_w = len(cmd) * 14 * CHAR_W + 4
     body.append(f'<text x="34" y="44" class="mono" font-size="14" fill="{t.muted}">{esc(cmd)}</text>'
-                f'<rect class="cmd" x="33" y="30" width="{cmd_w:.1f}" height="20" fill="{t.panel}" '
-                f'transform="translate({cmd_w:.1f} 0)"/>')
+                f'<clipPath id="panel"><rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="12"/></clipPath>'
+                f'<g clip-path="url(#panel)"><rect class="cmd" x="33" y="30" width="{cmd_w:.1f}" height="20" fill="{t.panel}" '
+                f'transform="translate({cmd_w:.1f} 0)"/></g>')
     css.append(loop_anim("cmd", PERIOD, 0.2, 1.2, "transform:translate(0px,0px)",
                          f"transform:translate({cmd_w:.1f}px,0px)", RESET, f"steps({len(cmd)},end)"))
 
