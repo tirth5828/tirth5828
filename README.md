@@ -17,6 +17,7 @@
   <img src="assets/research-light.svg" alt="A profile card dissolves as a bar fills to 97% forgotten; a residual audit lists the papers and awards that survived." width="100%">
 </picture>
 
+- **ICLR 2027.** *Opting Out Should Not Be Detectable: Fresh-Identity Indistinguishability for Identity Unlearning.* Tirth Joshi, Honggang Wang. Accepted, poster · April 2027.
 - **ECCV 2026.** *Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases.* Tirth Joshi, Honggang Wang. Main conference, Malmö.<br>[Paper](https://doi.org/10.1007/978-3-032-37026-6_9) · [Project page](https://tirth5828.github.io/nfleak-eccv2026/) · [Code](https://github.com/tirth5828/nfleak-eccv2026) · [Video](https://www.youtube.com/watch?v=klbhE3_WEsc)
 - **ECCV 2026 U&ME.** *Unlearning Is Not Deletion: Auditing Residual Information in Released Vision Artifacts.* Tirth Joshi, Honggang Wang. U&ME workshop, Malmö.<br>[OpenReview](https://openreview.net/forum?id=NwdxtFrYCK) · [Project page](https://tirth5828.github.io/unlearning-is-not-deletion/) · [Code](https://github.com/tirth5828/unlearning-is-not-deletion)
 - **NSIA 2026.** **Best Poster.** *Preserving Manifold Structure in Landmark Coresets: Morse-Seeded Sampling on kNN Graphs.* Tirth Joshi. NetSci 2026, Boston.<br>[Page](https://tirth5828.github.io/nsia-2026/) · [YU News](https://www.yu.edu/news/katz/katz-ai-masters-student-wins-best-poster-network-science-informs-ai-2026)

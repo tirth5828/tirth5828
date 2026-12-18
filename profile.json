@@ -17,6 +17,14 @@
   },
   "papers": [
     {
+      "venue": "ICLR 2027",
+      "title": "Opting Out Should Not Be Detectable: Fresh-Identity Indistinguishability for Identity Unlearning",
+      "authors": "Tirth Joshi, Honggang Wang",
+      "where": "Accepted, poster · April 2027",
+      "award": null,
+      "links": []
+    },
+    {
       "venue": "ECCV 2026",
       "title": "Compositional Non-face Re-identification Pressure Under Cumulative Vision Releases",
       "authors": "Tirth Joshi, Honggang Wang",
